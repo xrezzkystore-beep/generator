@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XRZ-KY Unlock</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f4f5f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:#ffffff;
+    width:330px;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+.card h2{
+    margin:0;
+}
+
+.card p{
+    font-size:13px;
+    color:#777;
+    margin:8px 0 15px;
+}
+
+.step{
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    color:#fff;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.sub{ background:#ff0000; }
+.like{ background:#2ecc71; }
+.comment{ background:#f1c40f; color:#000; }
+
+.step.done{
+    background:#bdbdbd;
+    cursor:not-allowed;
+}
+
+.continue{
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    background:#3498db;
+    color:#fff;
+    opacity:0.5;
+    cursor:not-allowed;
+}
+
+.continue.active{
+    opacity:1;
+    cursor:pointer;
+}
+
+.footer{
+    margin-top:12px;
+    font-size:12px;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>XRZ-KY</h2>
+    <p>Complete all steps to unlock the link</p>
+
+    <div class="step sub" onclick="go('sub', this)">🔔 Subscribe Channel</div>
+    <div class="step like" onclick="go('like', this)">👍 Like Video</div>
+    <div class="step comment" onclick="go('comment', this)">💬 Comment Video</div>
+
+    <div id="continue" class="continue" onclick="finish()">🔓 Continue</div>
+
+    <div class="footer">Powered by XRZ-KY</div>
+</div>
+
+<script>
+// ===============================
+// EDIT LINK DI SINI AJA
+// ===============================
+const links = {
+    sub: "https://youtube.com/@CHANNELLU",
+    like: "https://youtube.com/watch?v=VIDEO_LIKE",
+    comment: "https://youtube.com/watch?v=VIDEO_KOMEN",
+    target: "https://link-tujuan-lu.com"
+};
+// ===============================
+
+let done = { sub:false, like:false, comment:false };
+
+function go(type, el){
+    if(done[type]) return;
+
+    window.open(links[type], "_blank");
+    done[type] = true;
+
+    el.classList.add("done");
+    el.innerHTML = "✔ Completed";
+
+    if(done.sub && done.like && done.comment){
+        document.getElementById("continue").classList.add("active");
+    }
+}
+
+function finish(){
+    if(done.sub && done.like && done.comment){
+        window.location.href = links.target;
+    }else{
+        alert("Selesaikan semua langkah dulu!");
+    }
+}
+</script>
+
+</body>
+</html>
